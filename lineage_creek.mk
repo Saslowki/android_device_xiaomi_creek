@@ -37,3 +37,8 @@ WITH_EROFS := true
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="creek-user 16 BP2A.250605.031.A3 OS3.0.302.0.WBOMIXM release-keys" \
     BuildFingerprint=Redmi/creek_global/creek:16/BP2A.250605.031.A3/OS3.0.302.0.WBOMIXM:user/release-keys
+
+# Halo Flags
+PERF_ANIM_OVERRIDE := true
+TARGET_USES_KAWASE2_BLUR := true
+TARGET_BUILD_GAPPS := true
