@@ -12,7 +12,7 @@ persist.vendor.audio.fluence.tmic.enabled=false
 persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.fluence.voicecomm=true
 persist.vendor.audio.fluence.voicerec=true
-persist.vendor.audio.ras.enabled=true
+persist.vendor.audio.ras.enabled=false
 persist.vendor.audio.spv3.enable=true
 persist.vendor.audio.voicecall.speaker.stereo=true
 ro.vendor.audio.spk.stereo=true
@@ -61,17 +61,6 @@ vendor.audio_hal.period_multiplier=3
 vendor.audio_hal.period_size=192
 vendor.voice.path.for.pcm.voip=true
 ro.vendor.audio.identify_low_end_device=false
-
-# Dolby DMS / DAX and MiSound
-ro.vendor.audio.misound.bluetooth.enable=true
-vendor.audio.dolby.ds2.enabled=false
-vendor.audio.dolby.ds2.hardbypass=false
-ro.vendor.dolby.dax.version=DAX3_3.8.5.20_r1
-ro.vendor.audio.dolby.dax.version=DAX3_3.8.5.20_r1
-ro.vendor.audio.dolby.dax.support=true
-ro.vendor.audio.dolby.eq.half=true
-ro.vendor.audio.dolby.surround.enable=false
-persist.vendor.audio.misound.disable=true
 
 # Audio CPU
 vendor.audio.cpu.sched=31
@@ -133,7 +122,8 @@ ro.vendor.audio.game.mode=true
 
 # Bluetooth
 persist.bluetooth.a2dp_offload.disabled=true
-persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-aptxadaptive 
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
+persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-aptxadaptive
 persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
 persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
 persist.vendor.qcom.bluetooth.a2dp_mcast_test.enabled=false
@@ -172,36 +162,6 @@ drm.service.enabled=true
 # Display
 debug.egl.hw=0
 debug.mdpcomp.logs=0
-debug.sf.enable_hwc_vds=0
-debug.sf.latch_unsignaled=1
-debug.sf.auto_latch_unsignaled=0
-debug.sf.enable_transaction_tracing=false
-debug.sf.enable_advanced_sf_phase_offset=1
-debug.sf.high_fps_early_gl_phase_offset_ns=-5000000
-debug.sf.high_fps_early_phase_offset_ns=-5000000
-debug.sf.high_fps_late_app_phase_offset_ns=1000000
-debug.sf.high_fps_late_sf_phase_offset_ns=-5000000
-debug.sf.treat_170m_as_sRGB=1
-debug.sf.hw=0
-debug.sf.enable_egl_image_tracker=0
-persist.sys.sf.color_mode=0
-persist.sys.sf.color_saturation=1.0
-ro.surface_flinger.set_touch_timer_ms=1500
-ro.surface_flinger.set_idle_timer_ms=1500
-ro.surface_flinger.game_default_frame_rate_override=60
-ro.surface_flinger.max_frame_buffer_acquired_buffers=3
-ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
-ro.surface_flinger.has_HDR_display=false
-ro.surface_flinger.has_wide_color_display=false
-ro.surface_flinger.max_virtual_display_dimension=4096
-ro.surface_flinger.protected_contents=true
-ro.surface_flinger.use_color_management=true
-ro.surface_flinger.wcg_composition_dataspace=143261696
-ro.surface_flinger.clear_slots_with_set_layer_buffer=true
-ro.surface_flinger.use_content_detection_for_refresh_rate=true
-ro.surface_flinger.enable_frame_rate_override=false
-ro.surface_flinger.uclamp.min=205
-debug.sf.predict_hwc_composition_strategy=0
 ro.vendor.display.type=ips lcd
 vendor.display.camera_noc_efficiency_factor=0.70
 vendor.display.comp_mask=8192
@@ -224,15 +184,17 @@ vendor.display.normal_noc_efficiency_factor=0.85
 vendor.display.secure_preview_buffer_format=420_sp
 vendor.display.use_smooth_motion=1
 vendor.display.vds_allow_hwc=1
-vendor.gralloc.disable_ubwc=0
-vendor.gralloc.secure_preview_buffer_format=420_sp
-ro.vendor.display.svi=1
-vendor.display.svi.config=1
-vendor.display.svi.config_path=/vendor/etc/SVIConfig.xml
-ro.vendor.display.sensortype=2
+vendor.display.override_doze_mode=1
+vendor.display.perf_hint_window=50
 vendor.display.qdcm.disable_factory_mode=1
 vendor.display.qdcm.mode_combine=1
-debug.sf.frame_rate_multiple_threshold=120
+vendor.display.svi.config=1
+vendor.display.svi.config_path=/vendor/etc/SVIConfig.xml
+ro.vendor.display.svi=1
+ro.vendor.display.sensortype=2
+vendor.gralloc.enable_fb_ubwc=1
+vendor.gralloc.disable_ubwc=0
+vendor.gralloc.secure_preview_buffer_format=420_sp
 
 # Displayfeature
 ro.vendor.all_modes.colorpick_adjust=true
@@ -244,6 +206,16 @@ ro.vendor.mi_sf.aosp_vrr_support=false
 ro.vendor.whitepoint_calibration_enable=true
 ro.vendor.xiaomi.bl.poll=true
 sys.displayfeature_hidl=true
+# Dolby DMS / DAX and MiSound
+ro.vendor.audio.misound.bluetooth.enable=true
+vendor.audio.dolby.ds2.enabled=false
+vendor.audio.dolby.ds2.hardbypass=false
+ro.vendor.dolby.dax.version=DAX3_3.8.5.20_r1
+ro.vendor.audio.dolby.dax.version=DAX3_3.8.5.20_r1
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.eq.half=true
+ro.vendor.audio.dolby.surround.enable=false
+persist.vendor.audio.misound.disable=true
 
 # Enable Incremental
 ro.incremental.enable=true
@@ -265,11 +237,22 @@ ro.vendor.apk_verity.mode=2
 vendor.gatekeeper.is_security_level_spu=0
 
 # Graphics
-debug.renderengine.backend=skiagl
 graphics.gpu.profiler.support=true
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 ro.opengles.version=196610
+
+# IMS
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+persist.vendor.ims.no_stapa=1
+persist.vendor.vilte_support=1
+persist.vendor.viwifi_support=1
+persist.vendor.volte_support=1
+
+# IO Cgroups
+ro.vendor.iocgrp.config=1
 
 # Keystore
 ro.hardware.keystore_desede=true
@@ -281,8 +264,6 @@ ro.logd.size=256K
 # Media
 vendor.media.omx=0
 vendor.mm.enable.qcom_parser=16777215
-persist.vendor.mm.enable.prefetch=true
-ro.vendor.mediaserver.64b.enable=true
 
 # Netflix
 vendor.netflix.bsp_rev=Q6115-31409-1
@@ -294,10 +275,9 @@ ro.vendor.beluga.s=0x900
 ro.vendor.beluga.t=0x240
 ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
-ro.vendor.perf.scroll_opt=1
 ro.vendor.qspm.enable=true
 vendor.pasr.activemode.enabled=true
-vendor.perf.framepacing.enable=true
+vendor.perf.framepacing.enable=1
 vendor.power.pasr.enabled=true
 
 # Radio
@@ -316,11 +296,52 @@ persist.vendor.radio.snapshot_timer=5
 persist.vendor.rcs.singlereg.feature=1
 
 # Sensors
-persist.vendor.sensors.debug.ssc_qmi_debug=false
+persist.vendor.sensors.debug.ssc_qmi_debug=true
 persist.vendor.sensors.enable.bypass_worker=true
 persist.vendor.sensors.enable.rt_task=false
 persist.vendor.sensors.hal_trigger_ssr=false
 persist.vendor.sensors.support_direct_channel=false
+ro.vendor.sensors.xiaomi.udfps=true
+
+# Soc
+ro.soc.manufacturer=QTI
+ro.soc.model=SM6225
+
+# SurfaceFlinger
+debug.sf.enable_hwc_vds=0
+debug.sf.latch_unsignaled=0
+debug.sf.auto_latch_unsignaled=0
+debug.sf.enable_transaction_tracing=false
+debug.sf.frame_rate_multiple_threshold=120
+debug.sf.defer_refresh_rate_when_off=1
+debug.sf.hw=0
+debug.sf.enable_gl_backpressure=0
+debug.sf.disable_backpressure=1
+debug.sf.treat_170m_as_sRGB=1
+debug.sf.enable_egl_image_tracker=0
+debug.sf.high_fps_early_gl_phase_offset_ns=-4000000
+debug.sf.high_fps_early_phase_offset_ns=-4000000
+debug.sf.high_fps_late_app_phase_offset_ns=2000000
+debug.sf.high_fps_late_sf_phase_offset_ns=-4000000
+persist.sys.sf.color_mode=0
+persist.sys.sf.color_saturation=1.0
+ro.surface_flinger.set_idle_timer_ms=3000
+ro.surface_flinger.set_touch_timer_ms=500
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+ro.surface_flinger.has_HDR_display=false
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.max_virtual_display_dimension=4096
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.wcg_composition_dataspace=143261696
+ro.surface_flinger.clear_slots_with_set_layer_buffer=true
+ro.surface_flinger.uclamp.min=328
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.enable_frame_rate_override=false
+
+# Shutdown
+sys.vendor.shutdown.waittime=500
 
 # USB
 persist.sys.usb.config=none
@@ -334,15 +355,6 @@ vendor.usb.rndis.func.name=gsi
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=0
 
-# IMS
-persist.dbg.volte_avail_ovr=1
-persist.dbg.vt_avail_ovr=1
-persist.dbg.wfc_avail_ovr=1
-persist.vendor.ims.no_stapa=1
-persist.vendor.vilte_support=1
-persist.vendor.viwifi_support=1
-persist.vendor.volte_support=1
-
 # Wi-Fi
 ro.hardware.wlan.dbs=0
 ro.hardware.wlan.mimo=0
@@ -352,10 +364,3 @@ wifi.aware.interface=wifi-aware0
 
 # Zygote
 zygote.critical_window.minute=10
-
-# IO Cgroups
-ro.vendor.iocgrp.config=1
-
-# Soc
-ro.soc.manufacturer=QTI
-ro.soc.model=SM6225
