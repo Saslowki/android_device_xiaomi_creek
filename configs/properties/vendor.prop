@@ -206,6 +206,7 @@ ro.vendor.mi_sf.aosp_vrr_support=false
 ro.vendor.whitepoint_calibration_enable=true
 ro.vendor.xiaomi.bl.poll=true
 sys.displayfeature_hidl=true
+
 # Dolby DMS / DAX and MiSound
 ro.vendor.audio.misound.bluetooth.enable=true
 vendor.audio.dolby.ds2.enabled=false
@@ -301,7 +302,6 @@ persist.vendor.sensors.enable.bypass_worker=true
 persist.vendor.sensors.enable.rt_task=false
 persist.vendor.sensors.hal_trigger_ssr=false
 persist.vendor.sensors.support_direct_channel=false
-ro.vendor.sensors.xiaomi.udfps=true
 
 # Soc
 ro.soc.manufacturer=QTI
